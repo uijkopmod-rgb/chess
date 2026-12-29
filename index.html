@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หมากรุกออนไลน์</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><h1><span>♞</span>หมากรุกออนไลน์</h1><div class="tools"><button id="account">บัญชี</button><button id="menu" hidden>เมนู</button></div></header>
+<div id="net" role="alert"></div>
+
+<section id="lobby">
+  <div id="invites"></div>
+  <div class="card">
+    <h2>เล่นออนไลน์</h2>
+    <button id="find" class="primary">ค้นหาคู่ต่อสู้</button>
+    <button id="create">สร้างห้อง</button>
+    <div class="join"><input id="code" placeholder="ไอดีห้อง" aria-label="ไอดีห้อง" maxlength="6"><button id="join">เข้าห้อง</button></div>
+  </div>
+  <div class="modes">
+    <button id="bot"><b>♜</b>เล่นกับบอท</button>
+    <button id="local"><b>♟</b>2 คนเครื่องเดียว</button>
+  </div>
+  <div id="social" hidden>
+    <div class="card"><h2>เพื่อนและคำขอ</h2><div id="friends"></div></div>
+    <div class="card">
+      <h2>ผู้เล่นทั้งหมด</h2>
+      <input id="search" placeholder="ค้นหาชื่อผู้เล่น" aria-label="ค้นหาชื่อผู้เล่น">
+      <div id="players"></div>
+      <button id="more" hidden>ดูเพิ่ม</button>
+    </div>
+  </div>
+</section>
+
+<section id="auth" class="card" hidden>
+  <h2 id="authTitle">บัญชี</h2>
+  <div id="profile" hidden>
+    <div id="myCard"></div>
+    <label class="btn">เปลี่ยนรูปโปรไฟล์<input type="file" id="photo" accept="image/*" hidden></label>
+  </div>
+  <form id="form">
+    <input id="name" placeholder="ชื่อผู้เล่น" aria-label="ชื่อผู้เล่น" maxlength="20" autocomplete="username" required>
+    <input id="pass" type="password" placeholder="รหัสผ่าน (6 ตัวขึ้นไป)" aria-label="รหัสผ่าน" minlength="6">
+    <button class="primary" id="submit">เข้าสู่ระบบ</button>
+  </form>
+  <button id="swap">ยังไม่มีบัญชี? สมัครใหม่</button>
+  <button id="logout" hidden>ออกจากระบบ</button>
+</section>
+
+<section id="chat" class="card" hidden>
+  <h2 id="chatName"></h2>
+  <div id="messages"></div>
+  <form id="send" class="join"><input id="text" placeholder="พิมพ์ข้อความ" aria-label="ข้อความ" maxlength="500" autocomplete="off"><button class="primary">ส่ง</button></form>
+</section>
+
+<section id="game" hidden>
+  <div id="status" aria-live="polite"></div>
+  <div class="player" id="top"></div>
+  <div id="board"></div>
+  <div class="player" id="bottom"></div>
+  <div class="actions">
+    <button id="again">เริ่มใหม่</button>
+    <button id="resign">ยอมแพ้</button>
+    <button id="flip">กลับกระดาน</button>
+    <button id="share" class="primary" hidden>คัดลอกลิงก์</button>
+  </div>
+  <ol id="log"></ol>
+</section>
+<dialog id="promo"><p>เลื่อนขั้นเป็น</p><div></div></dialog>
+</main>
+<script src="chess.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
